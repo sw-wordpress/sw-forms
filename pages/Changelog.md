@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Bugs
+
+- Update the admin development dependency `cross-spawn` to fix a Windows command injection vulnerability (GHSA-ghv9-86vm-4v8m).
+
 ### Other topics
 
 - Add English user documentation covering setup, form building, delivery, entries, privacy and migration, with local search, generated-page checks and a dedicated GitHub Pages build/deployment workflow.
