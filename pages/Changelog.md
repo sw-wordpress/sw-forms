@@ -4,7 +4,7 @@
 
 ### Bugs
 
-- Update the admin development dependency `cross-spawn` to fix a Windows command injection vulnerability (GHSA-ghv9-86vm-4v8m).
+- Update the admin development dependencies `cross-spawn` and `minimatch` to fix Windows command injection (GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f) and shared matcher cache weighting (GHSA-3924-r96c-gp9w) vulnerabilities.
 
 ### Other topics
 
