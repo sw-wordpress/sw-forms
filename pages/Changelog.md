@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Bugs
+
+- Update the admin development dependencies `cross-spawn` and `minimatch` to fix Windows command injection (GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f) and shared matcher cache weighting (GHSA-3924-r96c-gp9w) vulnerabilities.
+
 ### Other topics
 
 - Add English user documentation covering setup, form building, delivery, entries, privacy and migration, with local search, generated-page checks and a dedicated GitHub Pages build/deployment workflow.
