@@ -22,7 +22,7 @@ This maintainer page is excluded from the published site by `srcExclude`.
 
 ## Build and update
 
-Keep user instructions aligned with English UI labels, implementation and tests. Update `pages/Changelog.md` in the same change, using only nonempty `Feature`, `Bugs` and `Other topics` categories beneath `Unreleased` or an evidenced release. No release notes were available for the published 1.0.1/1.0.0 releases when the documentation was introduced.
+Keep user instructions aligned with English UI labels, implementation and tests. Update `pages/Changelog.md` in the same change, using only nonempty `Feature`, `Bugs`, `Other topics` and `Dependencies` categories beneath `Unreleased` or an evidenced release. Consolidate all dependency updates under `Dependencies` per version instead of scattering them across other categories. No release notes were available for the published 1.0.1/1.0.0 releases when the documentation was introduced.
 
 Use Node.js 22 and npm. From the repository root, build a disposable copy outside the checkout (no package file or lockfile belongs in `pages/`):
 
