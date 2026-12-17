@@ -1,4 +1,52 @@
-# SW Forms
+# SW Forms for WordPress
+
+Build a contact form or a multi-step job application by dragging fields into place. Get an email when someone submits the form and keep a searchable copy in WordPress.
+
+**[Try the live demo](https://wp-demo.stefanwarnat.de/sw-forms/)** · **[Download the plugin ZIP](https://github.com/sw-wordpress/sw-forms/releases/latest)** · **[Installation](#install-sw-forms)** · **[User guide](https://sw-wordpress.github.io/sw-forms/)**
+
+Free and open source (GPL-2.0-or-later) · WordPress 6.8+ · PHP 8.2+ · English and German
+
+| [Contact form](https://wp-demo.stefanwarnat.de/sw-forms/contact-form/) | [Job application](https://wp-demo.stefanwarnat.de/sw-forms/job-application/) |
+| :---: | :---: |
+| [![Contact form with name, email, subject and message fields](docs/screenshots/contact-form.png)](https://wp-demo.stefanwarnat.de/sw-forms/contact-form/) | [![First of three application steps, with fields for personal details and a Next button](docs/screenshots/job-application.png)](https://wp-demo.stefanwarnat.de/sw-forms/job-application/) |
+
+## Ask the right questions and follow up in WordPress
+
+- **Show fields when they matter.** Ask for a phone number only when someone requests a callback. SW Forms checks the same conditions when the form is submitted.
+- **Let visitors add another person.** Use a repeatable group so a family can register several people for an event in one submission.
+- **Keep track of replies.** Search the inbox for a registration, correct a typo or export the guest list as a CSV file.
+
+![Contact form in the WordPress builder, with draggable elements on the left, field layout in the middle and properties on the right](pages/public/screenshots/sw-forms-builder.png)
+
+## A note from Stefan
+
+I welcome all feedback, even if it’s just a label you found confusing. I enjoy working on [feature requests and bug reports](https://github.com/sw-wordpress/sw-forms/issues) and reviewing [pull requests](https://github.com/sw-wordpress/sw-forms/pulls). Please [report security issues privately](https://github.com/sw-wordpress/sw-forms/security/advisories/new).
+
+## Install SW Forms
+
+1. Open the [latest GitHub release](https://github.com/sw-wordpress/sw-forms/releases/latest). Under **Assets**, download the versioned plugin ZIP (for example, `sw-forms-1.0.1.zip`). GitHub’s **Source code** archives lack the built interface and required libraries.
+2. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**, select the ZIP and click **Install Now**.
+3. Click **Activate Plugin**, then open **SW Forms → Forms**.
+
+## Publish your first contact form
+
+1. Click **New form**, enter a name and click **Create and open builder**.
+2. Drag two **Input** fields and a **Text area** from **Elements** onto the form. In **Properties**, label them Name, Email and Message. Set the second input’s type to email.
+
+   ![SW Forms editor with the First name field selected and Required field enabled in the right sidebar](docs/screenshots/editor.png)
+
+3. In **Notifications**, check the **To** address. In **Settings**, keep **Store entries** enabled and choose how long to keep submissions.
+4. Use **Preview** to test validation without storing entries or sending notifications. Click **Save** to publish the form and check that it’s **Active** in the forms list.
+5. Add the **SW Forms** block to a page, select your form and publish the page. You can also paste the shortcode from **Settings → Embed** into a Shortcode block.
+6. Send a test message from the published page. Check **Show entries** in the forms list and the recipient’s email inbox separately.
+
+## Help and documentation
+
+- [Build a form](pages/building-forms.md) or [start from a template, import a form or restore a version](pages/templates-import.md).
+- [Configure embedding and design](pages/configuration.md), [set up email and webhooks](pages/notifications-webhooks.md) or [manage entries and privacy](pages/entries-privacy.md).
+- [Troubleshoot missing forms, mail and delivery delays](pages/troubleshooting.md) or [read the changelog](pages/Changelog.md).
+
+## Technical details
 
 *Open source by Stefan Warnat – free to use, free to change, better together.*
 
@@ -11,49 +59,18 @@
 ![WordPress 6.8+](https://img.shields.io/badge/WordPress-6.8%2B-21759b?style=flat-square&logo=wordpress&logoColor=white)
 [![License GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue?style=flat-square)](https://www.gnu.org/licenses/gpl-2.0.html)
 
-Build forms for your WordPress site with [drag and drop](https://en.wikipedia.org/wiki/Drag_and_drop).
-Collect entries, send e-mail notifications and forward submissions to other systems via
-[webhooks](https://en.wikipedia.org/wiki/Webhook).
+### Requirements and updates
 
-## Features
+PHP 8.2+ with fileinfo, JSON and OpenSSL, WordPress 6.8+ and MySQL or MariaDB. Test multisite setups separately. The plugin has no network-specific handling.
 
-- **Visual builder** — Columns, repeatable groups, multi-step forms, templates and version history.
-- **Conditional logic** — Show, require or disable fields based on answers, checked again on the server.
-- **Entries and notifications** — Inbox with search, editing and CSV export, plus e-mail notifications.
-- **Signed webhooks** — Delivered in the background with retries and an [HMAC](https://en.wikipedia.org/wiki/HMAC) signature.
-- **Spam protection without captcha** — Honeypot, minimum fill-in time and rate limit, also on cached pages.
-- **Privacy-friendly** — IP addresses hashed or not stored; entries deleted automatically after a set number of days.
+The built-in updater checks GitHub releases and verifies signed release metadata and the ZIP checksum. See [update configuration and trusted keys (German)](docs/GITHUB-UPDATES-BETRIEB.md).
 
-## Languages
-
-English, German.
-
-## User documentation
-
-[User guide](https://sw-wordpress.github.io/sw-forms/) — installation, form building, configuration, entries, privacy and troubleshooting. Publication requires the documentation workflow to deploy after merge; the source is in [pages/](pages/). Documentation build, Pages setup and maintenance: [pages/README.md](pages/README.md).
-
-## Usage
-
-1. Open **SW Forms → Forms**, click **New form**, enter a name and click **Create and open builder**
-   (or start from a template under **Templates / import**).
-2. Drag fields from **Elements** onto the form and adjust them under **Properties**.
-3. Set up e-mails in the **Notifications** tab, then click **Save** to publish the form.
-4. Embed it with the **SW Forms** block, the shortcode or PHP (shown under **Settings → Embed**):
-   `[sw_form id="3" title="yes"]` or `<?php echo swf_render_form( 3 ); ?>`
-5. Read submissions in the **Entries** tab or via **Show entries** in the form list.
-
-## Configuration
-
-### Requirements
-
-PHP 8.2+ with fileinfo, JSON and OpenSSL, WordPress 6.8+, MySQL or MariaDB; no multisite-specific handling.
-
-### Settings
+### Configuration and embedding
 
 Global settings are under **SW Forms → Settings** (IP address handling, sender address and name,
 stylesheet, CAPTCHA keys, data removal). Per-form options are in the builder's **Settings** tab.
 
-The plugin reads no `wp-config.php` constants of its own.
+For form ID `3`, use `[sw_form id="3" title="yes"]` in a Shortcode block or `<?php echo swf_render_form( 3 ); ?>` in a theme template.
 
 ### Background tasks
 
@@ -66,38 +83,9 @@ On sites with little traffic or with `DISABLE_WP_CRON`, run cron from the server
 
 - **WPML** — Visitor-facing form texts can be translated with WPML String Translation.
 - **WPBakery Page Builder** — Adds an **SW Forms** element with form selection.
-- **Cloudflare Turnstile / hCaptcha** — Optional CAPTCHA per form; loads the provider's script.
-- **WP Armour** — Its honeypot check is applied to SW Forms submissions when active.
+- **Webhooks** — Send selected submission data to another system with an HMAC signature and automatic retries.
 
-### Deactivation and removal
-
-Deactivating keeps all forms, entries and settings and only stops scheduled tasks. Deleting the plugin
-removes forms, entries, uploaded files, tables, capabilities and settings only if
-**Delete all forms and entries when the plugin is deleted** is enabled under **SW Forms → Settings**.
-Entries can be exported or erased with the WordPress privacy tools (matched by e-mail fields).
-
-## Troubleshooting
-
-| Problem | Solution |
-|---|---|
-| The form does not appear on the page. | Save the form, make sure it is **Active** and check the ID in the shortcode. |
-| Notice that the admin interface has not been built or the vendor directory is missing. | Install the release ZIP instead of the source code (or build it, see Development). |
-| Notification e-mails land in spam. | Set a **Sender address** of your own domain under **SW Forms → Settings**. |
-| Webhooks arrive late. | Set up a server cron job (see Background tasks). |
-
-## Built with AI
-
-This plugin was implemented with AI assistance. Why it exists and how AI is used:
-[sw-wordpress manifest](https://github.com/sw-wordpress/.github/blob/main/profile/README.md).
-
-AI agents must follow the project rules before changing code:
-
-- Rules and mandatory coverage: [AGENTS.md](AGENTS.md)
-- Current status: [TODO.md](TODO.md), roadmap: [docs/roadmap.md](docs/roadmap.md)
-- Form document, API and hooks: [docs/](docs/) ([schema.md](docs/schema.md), [extending.md](docs/extending.md), [hooks.md](docs/hooks.md), [rest-api.md](docs/rest-api.md))
-- README structure: [README-STANDARD.md](https://github.com/sw-wordpress/sw-securelogin/blob/master/docs/README-STANDARD.md)
-
-## Development
+### Development
 
 Requirements: PHP 8.2+ with Composer, Node.js 18.18+ with npm; Docker for the release dependency isolation.
 
@@ -114,6 +102,23 @@ bin/i18n.sh update && bin/i18n.sh compile && bin/i18n.sh check   # PHP translati
 Every change needs tests; line coverage must stay above 80 % for PHP and JavaScript/TypeScript.
 Details: [docs/testing.md](docs/testing.md); release build and SonarQube: [docs/release.md](docs/release.md);
 full feature list: [docs/features.md](docs/features.md). The GitHub release workflow builds the ZIP.
+
+For custom integrations, see the [form schema](docs/schema.md), [extension guide](docs/extending.md), [hooks](docs/hooks.md) and [REST API](docs/rest-api.md). See [documentation maintenance](pages/README.md) for the user guide build and GitHub Pages deployment.
+
+### Contributing
+
+This plugin was implemented with AI assistance. Read the [sw-wordpress manifest](https://github.com/sw-wordpress/.github/blob/main/profile/README.md) for the background. AI agents must follow the [project rules](AGENTS.md). See the [current status](TODO.md) and [roadmap](docs/roadmap.md).
+
+## Security and privacy
+
+- **Spam protection.** A honeypot, minimum completion time and rate limits work on cached pages. SW Forms also uses WP Armour’s honeypot when active. Optional Cloudflare Turnstile or hCaptcha loads the provider’s script.
+- **Storage.** Choose a keyed IP hash or no stored IP information for entries. A retention period of `0` keeps entries indefinitely. Background webhooks can temporarily store submissions even with **Store entries** off.
+- **External copies.** Email providers and webhook recipients receive the data you configure. Deleting entries in WordPress leaves those copies intact.
+- **Personal data.** WordPress privacy tools can export and erase entries matched by email fields. Handle entries without a matching email field manually.
+
+Deactivating keeps all forms, entries and settings and only stops scheduled tasks. Deleting the plugin
+removes forms, entries, uploaded files, tables, capabilities and settings only if
+**Delete all forms and entries when the plugin is deleted** is enabled under **SW Forms → Settings**.
 
 ## License
 
