@@ -1,6 +1,7 @@
 name: Tests and SonarQube
 on:
   pull_request: null
+  workflow_dispatch: null
 permissions:
   contents: read
 jobs:
@@ -129,6 +130,7 @@ jobs:
     - php
     - frontend
     if: |-
+      github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'pull_request' &&
        github.event.pull_request.head.repo.full_name == github.repository &&
        github.event.pull_request.user.login != 'dependabot[bot]')
@@ -169,6 +171,7 @@ jobs:
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
   release-artifacts:
+    if: github.event_name == 'pull_request'
     name: Validate real signed release ZIP with disposable key
     runs-on: ubuntu-latest
     steps:

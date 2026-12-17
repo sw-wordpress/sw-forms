@@ -31,6 +31,10 @@ without the original Composer directory before packaging it under the `sw-forms/
 
 ## SonarQube Cloud
 
+To scan a branch manually, open **Actions → Tests and SonarQube → Run workflow** on GitHub,
+select the branch and click **Run workflow**. The scan waits for fresh PHP and frontend
+coverage. The separate release ZIP validation runs only on pull requests.
+
 The test workflow (`.github/workflows/tests.yml`) runs portable PHP tests, real WordPress/MariaDB
 and multipart HTTP integration tests, and frontend tests. It imports merged full-application PHP
 Clover, frontend LCOV, PHPUnit JUnit and frontend test-execution reports into SonarQube.
