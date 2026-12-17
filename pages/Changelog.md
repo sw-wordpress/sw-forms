@@ -5,7 +5,7 @@
 ### Other topics
 
 - Add a searchable English user guide for setup, form building, delivery, entries, privacy and migration, with demonstration screenshots and automated GitHub Pages deployment.
-- Refresh the README with live examples, installation steps and a contact-form walkthrough; require changelog updates alongside changes.
+- Refresh the README with live examples, installation steps and a contact-form walkthrough; require changelog updates alongside changes and document the consolidated Dependencies category.
 - Allow manual SonarQube Cloud scans with fresh PHP and frontend coverage.
 
 ### Dependencies
