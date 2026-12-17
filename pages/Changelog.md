@@ -8,6 +8,8 @@
 
 ### Other topics
 
+- Allow manual SonarQube Cloud scans with fresh PHP and frontend coverage from GitHub Actions.
+- Rewrite the GitHub README with linked live examples, an editor screenshot, installation steps and a walkthrough for publishing a contact form.
 - Add English user documentation covering setup, form building, delivery, entries, privacy and migration, with local search, generated-page checks and a dedicated GitHub Pages build/deployment workflow.
 - Add documentation maintenance guidance and require changelog updates alongside changes.
 - Illustrate the forms list, builder and frontend with screenshots from the demonstration installation.

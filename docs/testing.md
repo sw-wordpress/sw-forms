@@ -2,7 +2,8 @@
 
 The portable core, WordPress adapter and frontend need different runners. A passing core
 suite does not establish coverage of uploads, persistence, permissions or the browser runtime.
-On pull requests, CI runs all three and imports both coverage **and test execution** into SonarQube.
+CI runs all three on pull requests and [manual scans](release.md#sonarqube-cloud). Both
+coverage and test execution go to SonarQube, except on fork and Dependabot pull requests.
 
 ## Portable PHP tests
 
